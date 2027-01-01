@@ -1,0 +1,20 @@
+[KDC] START: Socket server sẵn sàng
+[CLIENT] START: Socket server sẵn sàng
+[SERVER] START: Socket server sẵn sàng
+[KDC] ISSUE: KDC cấp session key và ticket; không gửi khóa rõ trên mạng
+[SERVER] CHALLENGE: Server gửi thử thách Nb
+[SERVER] AUTHENTICATED: Đã kiểm tra Nb−1; cho phép RPC
+[CLIENT] AUTHENTICATED: Hoàn tất 5 bước Needham–Schroeder
+[SERVER] RPC_ACCEPT: RPC hợp lệ, số dư = 1100
+[CLIENT] RPC_REPLY: Server trả số dư 1100
+[KDC] START: Socket server sẵn sàng
+[CLIENT] START: Socket server sẵn sàng
+[SERVER] START: Socket server sẵn sàng
+[KDC] ISSUE: KDC cấp session key và ticket; không gửi khóa rõ trên mạng
+[SERVER] CHALLENGE: Server gửi thử thách Nb
+[SERVER] AUTHENTICATED: Đã kiểm tra Nb−1; cho phép RPC
+[CLIENT] AUTHENTICATED: Hoàn tất 5 bước Needham–Schroeder
+[SERVER] RPC_ACCEPT: RPC hợp lệ, số dư = 1100
+[CLIENT] RPC_REPLY: Server trả số dư 1100
+[SERVER] REJECT: Replay: nonce/sequence đã được sử dụng.
+[CLIENT] ATTACK_BLOCKED: Replay: nonce/sequence đã được sử dụng.

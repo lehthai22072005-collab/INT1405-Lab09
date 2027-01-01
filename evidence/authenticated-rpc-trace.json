@@ -1,0 +1,368 @@
+{
+  "auth": {
+    "ok": true,
+    "result": {
+      "handshake": {
+        "message": "Đã kiểm tra Na và Nb−1; phiên sẵn sàng.",
+        "sid": "63f6ef92255b1f63",
+        "steps": [
+          "A → KDC: A, B, Na",
+          "KDC → A: {Na, B, Kab, ticket}Ka",
+          "A → B: {Kab, A}Kb",
+          "B → A: {Nb}Kab",
+          "A → B: {Nb−1}Kab"
+        ]
+      },
+      "rpc": {
+        "accepted": true,
+        "balance": 1100,
+        "seq": 1
+      }
+    },
+    "state": {
+      "events": [
+        {
+          "actor": "KDC",
+          "at": 1798653970.9662347,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "CLIENT",
+          "at": 1798653971.1318934,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "SERVER",
+          "at": 1798653971.255987,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "KDC",
+          "at": 1798653971.2692235,
+          "detail": {
+            "sid": "63f6ef92255b1f63"
+          },
+          "kind": "ISSUE",
+          "message": "KDC cấp session key và ticket; không gửi khóa rõ trên mạng"
+        },
+        {
+          "actor": "SERVER",
+          "at": 1798653971.275486,
+          "detail": {
+            "sid": "63f6ef92255b1f63"
+          },
+          "kind": "CHALLENGE",
+          "message": "Server gửi thử thách Nb"
+        },
+        {
+          "actor": "SERVER",
+          "at": 1798653971.2770207,
+          "detail": {
+            "sid": "63f6ef92255b1f63"
+          },
+          "kind": "AUTHENTICATED",
+          "message": "Đã kiểm tra Nb−1; cho phép RPC"
+        },
+        {
+          "actor": "CLIENT",
+          "at": 1798653971.2772698,
+          "detail": {
+            "sid": "63f6ef92255b1f63"
+          },
+          "kind": "AUTHENTICATED",
+          "message": "Hoàn tất 5 bước Needham–Schroeder"
+        },
+        {
+          "actor": "SERVER",
+          "at": 1798653971.2787497,
+          "detail": {
+            "seq": 1
+          },
+          "kind": "RPC_ACCEPT",
+          "message": "RPC hợp lệ, số dư = 1100"
+        },
+        {
+          "actor": "CLIENT",
+          "at": 1798653971.279193,
+          "detail": {},
+          "kind": "RPC_REPLY",
+          "message": "Server trả số dư 1100"
+        }
+      ],
+      "links": [
+        {
+          "label": "Na / ticket",
+          "source": "CLIENT",
+          "target": "KDC"
+        },
+        {
+          "label": "ticket / Nb / RPC",
+          "source": "CLIENT",
+          "target": "SERVER"
+        }
+      ],
+      "nodes": [
+        {
+          "detail": {
+            "authenticated": false,
+            "balance": null,
+            "last_packet": null,
+            "rejected": 0,
+            "role": "KDC",
+            "session_id": null,
+            "sessions": []
+          },
+          "id": "KDC",
+          "label": "KDC",
+          "online": true
+        },
+        {
+          "detail": {
+            "authenticated": true,
+            "balance": null,
+            "last_packet": {
+              "aad": "rpc:63f6ef92255b1f63",
+              "ciphertext": "uqke5uVq1Yt2CCLlnfgdgT5WV+QMd68eTxZxu2ShwyK3l2VRLhmSdItJnJSAj3MFdIylPixzofhlejZ4xFGCP2CWF3WM4cTDTLAbQU8gAwE=",
+              "iv": "/94HWynpuic/Ubd3gF2tgA==",
+              "mac": "c41938fc8d128fe16e42a52c87f1090495caf8a2e12f187678ffdca17f9b30e9"
+            },
+            "rejected": 0,
+            "role": "CLIENT",
+            "session_id": "63f6ef92255b1f63",
+            "sessions": []
+          },
+          "id": "CLIENT",
+          "label": "CLIENT",
+          "online": true
+        },
+        {
+          "detail": {
+            "authenticated": false,
+            "balance": 1100,
+            "last_packet": null,
+            "rejected": 0,
+            "role": "SERVER",
+            "session_id": null,
+            "sessions": [
+              {
+                "authenticated": true,
+                "expires": 1798654271.2659347,
+                "last_sequence": 1,
+                "sid": "63f6ef92255b1f63"
+              }
+            ]
+          },
+          "id": "SERVER",
+          "label": "SERVER",
+          "online": true
+        }
+      ],
+      "result": {
+        "handshake": {
+          "message": "Đã kiểm tra Na và Nb−1; phiên sẵn sàng.",
+          "sid": "63f6ef92255b1f63",
+          "steps": [
+            "A → KDC: A, B, Na",
+            "KDC → A: {Na, B, Kab, ticket}Ka",
+            "A → B: {Kab, A}Kb",
+            "B → A: {Nb}Kab",
+            "A → B: {Nb−1}Kab"
+          ]
+        },
+        "rpc": {
+          "accepted": true,
+          "balance": 1100,
+          "seq": 1
+        }
+      }
+    }
+  },
+  "replay_rejected": {
+    "ok": true,
+    "result": {
+      "packet": {
+        "aad": "rpc:607ee525cd3a81f4",
+        "ciphertext": "z2UlkAlemj6kELI9N2oPEizfxYXSORBeGF8XWj5xjIO3EF5JyMpsZFztjely1BSHRM6/FRqwbgoEuNpEfC/bIwm76chjBAqv0e3/hmuslz8=",
+        "iv": "h2hBrw3NTAJ7LNVooXIfsQ==",
+        "mac": "5ea2e7244d5f7ec551777f47297567e5718e84f2ddde7d04c1ab9d0775b3a4c8"
+      },
+      "reason": "Replay: nonce/sequence đã được sử dụng.",
+      "rejected": true
+    },
+    "state": {
+      "events": [
+        {
+          "actor": "KDC",
+          "at": 1798653971.7626774,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "CLIENT",
+          "at": 1798653971.9199743,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "SERVER",
+          "at": 1798653972.061534,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "KDC",
+          "at": 1798653972.1151483,
+          "detail": {
+            "sid": "607ee525cd3a81f4"
+          },
+          "kind": "ISSUE",
+          "message": "KDC cấp session key và ticket; không gửi khóa rõ trên mạng"
+        },
+        {
+          "actor": "SERVER",
+          "at": 1798653972.1194117,
+          "detail": {
+            "sid": "607ee525cd3a81f4"
+          },
+          "kind": "CHALLENGE",
+          "message": "Server gửi thử thách Nb"
+        },
+        {
+          "actor": "SERVER",
+          "at": 1798653972.120627,
+          "detail": {
+            "sid": "607ee525cd3a81f4"
+          },
+          "kind": "AUTHENTICATED",
+          "message": "Đã kiểm tra Nb−1; cho phép RPC"
+        },
+        {
+          "actor": "CLIENT",
+          "at": 1798653972.1208577,
+          "detail": {
+            "sid": "607ee525cd3a81f4"
+          },
+          "kind": "AUTHENTICATED",
+          "message": "Hoàn tất 5 bước Needham–Schroeder"
+        },
+        {
+          "actor": "SERVER",
+          "at": 1798653972.122256,
+          "detail": {
+            "seq": 1
+          },
+          "kind": "RPC_ACCEPT",
+          "message": "RPC hợp lệ, số dư = 1100"
+        },
+        {
+          "actor": "CLIENT",
+          "at": 1798653972.1227002,
+          "detail": {},
+          "kind": "RPC_REPLY",
+          "message": "Server trả số dư 1100"
+        },
+        {
+          "actor": "SERVER",
+          "at": 1798653972.1239517,
+          "detail": {},
+          "kind": "REJECT",
+          "message": "Replay: nonce/sequence đã được sử dụng."
+        },
+        {
+          "actor": "CLIENT",
+          "at": 1798653972.1241853,
+          "detail": {},
+          "kind": "ATTACK_BLOCKED",
+          "message": "Replay: nonce/sequence đã được sử dụng."
+        }
+      ],
+      "links": [
+        {
+          "label": "Na / ticket",
+          "source": "CLIENT",
+          "target": "KDC"
+        },
+        {
+          "label": "ticket / Nb / RPC",
+          "source": "CLIENT",
+          "target": "SERVER"
+        }
+      ],
+      "nodes": [
+        {
+          "detail": {
+            "authenticated": false,
+            "balance": null,
+            "last_packet": null,
+            "rejected": 0,
+            "role": "KDC",
+            "session_id": null,
+            "sessions": []
+          },
+          "id": "KDC",
+          "label": "KDC",
+          "online": true
+        },
+        {
+          "detail": {
+            "authenticated": true,
+            "balance": null,
+            "last_packet": {
+              "aad": "rpc:607ee525cd3a81f4",
+              "ciphertext": "z2UlkAlemj6kELI9N2oPEizfxYXSORBeGF8XWj5xjIO3EF5JyMpsZFztjely1BSHRM6/FRqwbgoEuNpEfC/bIwm76chjBAqv0e3/hmuslz8=",
+              "iv": "h2hBrw3NTAJ7LNVooXIfsQ==",
+              "mac": "5ea2e7244d5f7ec551777f47297567e5718e84f2ddde7d04c1ab9d0775b3a4c8"
+            },
+            "rejected": 0,
+            "role": "CLIENT",
+            "session_id": "607ee525cd3a81f4",
+            "sessions": []
+          },
+          "id": "CLIENT",
+          "label": "CLIENT",
+          "online": true
+        },
+        {
+          "detail": {
+            "authenticated": false,
+            "balance": 1100,
+            "last_packet": null,
+            "rejected": 1,
+            "role": "SERVER",
+            "session_id": null,
+            "sessions": [
+              {
+                "authenticated": true,
+                "expires": 1798654272.1134121,
+                "last_sequence": 1,
+                "sid": "607ee525cd3a81f4"
+              }
+            ]
+          },
+          "id": "SERVER",
+          "label": "SERVER",
+          "online": true
+        }
+      ],
+      "result": {
+        "packet": {
+          "aad": "rpc:607ee525cd3a81f4",
+          "ciphertext": "z2UlkAlemj6kELI9N2oPEizfxYXSORBeGF8XWj5xjIO3EF5JyMpsZFztjely1BSHRM6/FRqwbgoEuNpEfC/bIwm76chjBAqv0e3/hmuslz8=",
+          "iv": "h2hBrw3NTAJ7LNVooXIfsQ==",
+          "mac": "5ea2e7244d5f7ec551777f47297567e5718e84f2ddde7d04c1ab9d0775b3a4c8"
+        },
+        "reason": "Replay: nonce/sequence đã được sử dụng.",
+        "rejected": true
+      }
+    }
+  }
+}
